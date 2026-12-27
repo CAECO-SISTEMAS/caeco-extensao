@@ -52,8 +52,8 @@ nav a.pill:hover{background:var(--royal-2)}
 .hero{display:grid;grid-template-columns:1.12fr 1fr;gap:56px;align-items:center;padding-top:56px;padding-bottom:80px}
 .org{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-weight:600;font-size:15.5px;color:var(--ink-2)}
 .org::before{content:"";width:28px;height:2px;background:var(--royal)}
-h1{font:800 clamp(40px,6.2vw,78px)/.98 var(--font-display);margin:0 0 24px;letter-spacing:-.035em;text-wrap:balance}
-h1 span{color:var(--royal);background:linear-gradient(transparent 72%,var(--amber) 72%,var(--amber) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em}
+h1{font:800 clamp(40px,5.6vw,70px)/.98 var(--font-display);margin:0 0 24px;letter-spacing:-.035em;text-wrap:balance}
+h1 span{color:var(--royal);background:linear-gradient(transparent 72%,var(--amber) 72%,var(--amber) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em;white-space:nowrap}
 .lead{max-width:50ch;margin:0 0 32px;color:var(--ink-2);font-size:19.5px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font:700 16px var(--font-body);text-decoration:none;color:var(--ink);border:1.5px solid var(--line-2);background:var(--card);cursor:pointer;transition:transform .16s var(--ease-out),background .16s var(--ease-out),border-color .16s var(--ease-out),box-shadow .16s var(--ease-out)}
@@ -83,7 +83,8 @@ h1 span{color:var(--royal);background:linear-gradient(transparent 72%,var(--ambe
 @keyframes vira{from{transform:perspective(200px) rotateX(-55deg);filter:brightness(.7)}}
 
 /* Barra de busca e filtros */
-.toolbar{position:sticky;top:0;z-index:5;transition:background .2s,box-shadow .2s;border-bottom:1px solid transparent}
+.toolbar{position:sticky;top:0;z-index:5;transition:background .2s,box-shadow .2s,transform .25s var(--ease-out),opacity .2s;border-bottom:1px solid transparent}
+.toolbar.away{transform:translateY(-100%);opacity:0;pointer-events:none}
 .toolbar.stuck{background:rgba(242,243,248,.9);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom-color:var(--line);box-shadow:0 8px 24px rgba(12,16,51,.06)}
 .toolbar .wrap{padding-top:14px;padding-bottom:14px;display:flex;flex-direction:column;gap:12px}
 .search{position:relative}
@@ -182,7 +183,7 @@ footer .inner{display:flex;gap:20px;align-items:flex-start;padding-top:36px;padd
 footer img{width:52px;height:52px;border-radius:50%;flex:none}
 footer strong{color:#fff;font:700 18px var(--font-display);display:block;margin-bottom:6px}
 footer p{margin:0;max-width:82ch}
-.totop{position:fixed;right:18px;bottom:18px;z-index:6;width:50px;height:50px;border-radius:50%;border:0;background:var(--navy);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow-hi);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out),background .16s}
+.totop{position:fixed;right:18px;bottom:18px;z-index:6;width:50px;height:50px;border-radius:50%;border:0;background:var(--navy);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow-hi),0 0 0 2px rgba(255,255,255,.35);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out),background .16s}
 .totop:hover{background:var(--royal)}
 .totop.show{opacity:1;pointer-events:auto;transform:none}
 .totop svg{width:20px;height:20px}
@@ -616,7 +617,8 @@ q.addEventListener('input',()=>{limite=PASSO; render();});
 
 /* Barra fixa ganha fundo ao grudar no topo; botão de voltar ao topo */
 const bar=document.getElementById('toolbar'), toTop=document.getElementById('totop');
-const onScroll=()=>{bar.classList.toggle('stuck',bar.getBoundingClientRect().top<=0); toTop.classList.toggle('show',scrollY>700);};
+const secP=document.getElementById('projetos');
+const onScroll=()=>{bar.classList.toggle('stuck',bar.getBoundingClientRect().top<=0); bar.classList.toggle('away',secP.getBoundingClientRect().bottom<bar.offsetHeight+40 && !bar.contains(document.activeElement)); toTop.classList.toggle('show',scrollY>700);};
 addEventListener('scroll',onScroll,{passive:true}); onScroll();
 toTop.addEventListener('click',()=>scrollTo({top:0}));
 
