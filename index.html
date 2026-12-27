@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CAECO Extensão</title>
 <meta name="description" content="Projetos de extensão da FEAAC e editais de vagas para estudantes de Economia da UFC, reunidos pelo CAECO.">
 <meta name="theme-color" content="#070818">
@@ -219,7 +219,23 @@ dl>div:last-child{border-bottom:0}
 .official strong span{transition:transform .2s var(--ease-out)}
 .official a:hover strong span{transform:translate(3px,-3px)}
 .toolbar{transition:background .25s,box-shadow .25s,border-color .25s,transform .25s var(--ease-out),opacity .2s}
-.toolbar.away{transform:translateY(-100%);opacity:0;pointer-events:none}
+.toolbar.away,.toolbar.desce{transform:translateY(-100%);opacity:0;pointer-events:none}
+/* Celular: toques sem atraso nem flash, detalhes alinhados, botão longe da barra do sistema */
+button,a,.chip{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@supports (grid-template-columns:subgrid){dl{display:grid;grid-template-columns:max-content 1fr;column-gap:14px}dl>div{grid-column:1/-1;grid-template-columns:subgrid;gap:0 14px}}
+.totop{bottom:calc(18px + env(safe-area-inset-bottom));right:calc(18px + env(safe-area-inset-right))}
+@media (max-width:560px){
+  .top{margin-top:calc(10px + env(safe-area-inset-top))}
+  .steps{scroll-padding-left:18px}
+  .card .toggle{margin-left:auto}
+  .status{max-width:62%}
+}
+@media (max-width:380px){
+  dl>div{display:block}dl dt{font-size:13px;margin-bottom:2px}
+  .stat span{font-size:11px}
+  .cta .btn{font-size:14px;padding:12px 8px}
+  h1{font-size:31px}
+}
 @media (min-width:861px){.steps::before{content:"";position:absolute;left:44px;right:44px;top:43px;height:1px;background:linear-gradient(90deg,var(--accent),rgba(169,173,245,.1));z-index:0}}
 @media (max-width:860px){.globo{width:420px;height:420px;right:-140px;top:62%}}
 @media (max-width:560px){
@@ -575,7 +591,7 @@ function card(p,i){
     const extra=[p.links.length?p.links.length+(p.links.length>1?' links':' link'):'',p.info.length?'vagas e infos':'',(!p.links.length&&!p.info.length&&!p.desc)?'como encontrar':''].filter(Boolean).join(' · ');
     t.innerHTML='<span>Detalhes</span>'+(extra?'<small>'+extra+'</small>':'')+'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
     t.onclick=()=>{const o=c.classList.toggle('open'); t.setAttribute('aria-expanded',String(o));};
-    if(vaga){c.classList.add('open'); t.setAttribute('aria-expanded','true');}
+    if(vaga && !matchMedia('(max-width:560px)').matches){c.classList.add('open'); t.setAttribute('aria-expanded','true');}
     row.appendChild(t);
     c.appendChild(body);
   }
@@ -680,7 +696,12 @@ document.addEventListener('pointerout',e=>{
 /* Barra fixa ganha vidro ao grudar no topo; botão de voltar ao topo */
 const bar=document.getElementById('toolbar'), toTop=document.getElementById('totop');
 const secP=document.getElementById('projetos');
-const onScroll=()=>{bar.classList.toggle('stuck',bar.getBoundingClientRect().top<=0); bar.classList.toggle('away',secP.getBoundingClientRect().bottom<bar.offsetHeight+40 && !bar.contains(document.activeElement)); toTop.classList.toggle('show',scrollY>700);};
+/* No celular a barra some ao rolar para baixo e volta ao rolar para cima, para sobrar tela para os cartões */
+const cel=matchMedia('(max-width:860px)'); let ultY=scrollY;
+const onScroll=()=>{const presa=bar.getBoundingClientRect().top<=0, foco=bar.contains(document.activeElement), dy=scrollY-ultY;
+  bar.classList.toggle('stuck',presa);
+  if(Math.abs(dy)>6){ bar.classList.toggle('desce',cel.matches && presa && dy>0 && scrollY>600 && !foco); ultY=scrollY; }
+  bar.classList.toggle('away',secP.getBoundingClientRect().bottom<bar.offsetHeight+40 && !foco); toTop.classList.toggle('show',scrollY>700);};
 addEventListener('scroll',onScroll,{passive:true}); onScroll();
 toTop.addEventListener('click',()=>scrollTo({top:0}));
 
