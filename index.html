@@ -13,7 +13,7 @@
 <style>
 /* Tema escuro único com glassmorphism: fundo com brilhos fixos, superfícies translúcidas com blur. */
 :root{
-  --bg:#03040c; --ink:#eceefc; --muted:#9a9fc4; --faint:#6c7199;
+  --bg:#03040c; --ink:#eceefc; --muted:#9a9fc4; --faint:#868bb4;
   --glass:rgba(255,255,255,.035); --glass-2:rgba(255,255,255,.06); --glass-strong:rgba(6,7,22,.85);
   --edge:rgba(255,255,255,.08); --edge-hi:rgba(255,255,255,.16);
   --accent:#a9adf5; --accent-2:#2f2da3; --accent-ink:#0b0a33; --accent-soft:rgba(120,124,230,.12);
@@ -23,6 +23,7 @@
   --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --font-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
   --radius:16px;
+  --ease-out:cubic-bezier(.22,1,.36,1); --ease-in-out:cubic-bezier(.65,0,.35,1);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -110,8 +111,8 @@ details.legend b{color:var(--ink)}
 .fx::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:radial-gradient(220px circle at var(--mx,-999px) var(--my,-999px),rgba(200,203,255,.9),rgba(120,124,230,.3) 40%,transparent 72%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
 .fx:hover::before,.fx.lit::before{opacity:1}
 /* Surgir ao rolar */
-.rev{opacity:0;translate:0 16px}
-.steps li.rev,.callout.rev,.sec-head.rev{transition:opacity .55s ease,translate .55s cubic-bezier(.2,.7,.2,1)}
+.rev{opacity:0;translate:0 10px}
+.steps li.rev,.official a.rev{transition:opacity .4s var(--ease-out),translate .4s var(--ease-out),transform .2s var(--ease-out),box-shadow .2s,border-color .2s,background .2s}
 .rev.vis{opacity:1;translate:0 0}
 .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:var(--edge-hi);background:var(--glass-2)}
 .card.vaga{background:linear-gradient(160deg,rgba(60,58,180,.16),rgba(255,255,255,.02) 70%);border-color:rgba(158,162,255,.24)}
@@ -175,6 +176,20 @@ footer p{margin:0;max-width:80ch}
   .glass,.chip,.search input{background:#15173a}
   .toolbar.stuck{background:#0d0f2a}
 }
+
+/* Ajustes das skills de design (27/12/2026): só visual, sem mudar textos */
+p,dd,.lead{text-wrap:pretty}
+.stat b,.chip i,.callout b,.count{font-variant-numeric:tabular-nums}
+.card,.stat,.official a,.btn,.chip,nav a,.links a,.totop{transition-timing-function:var(--ease-out)}
+.card{transition-duration:.2s,.2s,.2s,.2s,.4s,.4s}
+.btn:active,.chip:active,.stat:active,.links a:active{transform:scale(.97);transition-duration:.1s}
+.chip{min-height:38px}
+.links a{min-height:38px}
+.card.open .more{animation:abre .24s var(--ease-out)}
+@keyframes abre{from{opacity:0;translate:0 -4px}}
+@media (min-width:861px){.chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}}
+@media (max-width:860px){.chips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}}
+@media print{.rev{opacity:1!important;translate:none!important}.aurora,.toolbar,.totop{display:none}}
 @media (max-width:860px){
   .hero-body{grid-template-columns:1fr;gap:30px;padding-top:40px;padding-bottom:48px}
   nav a.hide-sm{display:none}
@@ -206,7 +221,8 @@ footer p{margin:0;max-width:80ch}
   .toolbar .wrap{padding-top:10px;padding-bottom:10px;gap:8px}
   .search input{padding:12px 14px 12px 44px;font-size:16px;border-radius:12px}
   .search svg{left:15px;width:18px;height:18px}
-  .chip{padding:8px 10px 8px 12px;font-size:13px}
+  .chip{padding:8px 10px 8px 12px;font-size:13px;min-height:40px}
+  .chips{padding-right:28px}
   .listhead{margin:12px 0 10px}
   /* Cartões recolhidos */
   .card{padding:14px 16px;gap:8px;border-radius:14px}
@@ -214,7 +230,7 @@ footer p{margin:0;max-width:80ch}
   .card h3{font-size:17.5px}
   .kicker{font-size:12px}
   .status{font-size:12.5px;padding:5px 9px}
-  .toggle{display:inline-flex;align-items:center;gap:6px;margin-left:auto;appearance:none;background:none;border:0;padding:6px 2px;color:var(--accent);font:700 13.5px var(--font-body);cursor:pointer}
+  .toggle{display:inline-flex;align-items:center;gap:6px;margin-left:auto;appearance:none;background:none;border:0;padding:10px 4px;min-height:44px;color:var(--accent);font:700 13.5px var(--font-body);cursor:pointer}
   .toggle small{font-weight:600;color:var(--faint);font-size:12px}
   .toggle svg{transition:transform .2s}
   .card.open .toggle svg{transform:rotate(180deg)}
@@ -242,7 +258,7 @@ footer p{margin:0;max-width:80ch}
   .card.vaga .kicker{padding-right:100px}
   footer .inner{flex-direction:column}
   html{scroll-padding-top:130px}
-  .aurora i{filter:blur(80px)}
+  .aurora i{filter:blur(80px);animation:none}
 }
 </style>
 </head>
@@ -542,9 +558,10 @@ const IOv='IntersectionObserver' in window && !REDUZ ? new IntersectionObserver(
     .sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left)
     .forEach((e,i)=>{
       const el=e.target; IOv.unobserve(el); if(el.dataset.k) vistos.add(el.dataset.k);
-      el.style.transitionDelay=Math.min(i,6)*70+'ms';
+      const d=el.parentElement===grid?Math.min(i,5)*45:0;
+      el.style.transitionDelay=d+'ms';
       el.classList.add('vis');
-      setTimeout(()=>{el.style.transitionDelay='';},700+i*70);
+      setTimeout(()=>{el.style.transitionDelay='';},500+d);
     });
 },{rootMargin:'0px 0px -6% 0px'}) : null;
 const vistos=new Set();
@@ -593,7 +610,8 @@ function brilho(e){
   const r=c.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
   c.style.setProperty('--mx',x+'px'); c.style.setProperty('--my',y+'px');
   if(INCLINA && e.pointerType==='mouse' && c.classList.contains('tilt')){
-    const rx=(.5-y/r.height)*6, ry=(x/r.width-.5)*6;
+    const k=c.classList.contains('card')?3:6;
+    const rx=(.5-y/r.height)*k, ry=(x/r.width-.5)*k;
     c.style.transform='perspective(900px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) translateY(-2px)';
   }
 }
@@ -615,7 +633,7 @@ addEventListener('scroll',onScroll,{passive:true}); onScroll();
 toTop.addEventListener('click',()=>scrollTo({top:0}));
 
 
-document.querySelectorAll('.official a, .steps li, .callout, .sec-head').forEach(revela);
+document.querySelectorAll('.official a, .steps li').forEach(revela);
 render();
 </script>
 </body>
