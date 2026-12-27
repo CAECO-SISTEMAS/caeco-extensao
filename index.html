@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CAECO Extensão</title>
 <meta name="description" content="Projetos de extensão da FEAAC e editais de vagas para estudantes de Economia da UFC, reunidos pelo CAECO.">
 <meta name="theme-color" content="#070818">
@@ -189,6 +189,67 @@ p,dd,.lead{text-wrap:pretty}
 @keyframes abre{from{opacity:0;translate:0 -4px}}
 @media (min-width:861px){.chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:6px}.chip{padding:9px 10px 9px 13px;font-size:13.5px}.chip i{padding:3px 6px}}
 @media (max-width:860px){.chips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}}
+
+/* Refino 27/12/2026: mesmo tema escuro com vidro, mais acabamento. Só visual. */
+.hero-body{position:relative}
+.globo{position:absolute;right:-90px;top:50%;width:620px;height:620px;transform:translateY(-50%);pointer-events:none;z-index:-1;opacity:.55}
+.globo circle,.globo ellipse,.globo path{fill:none;stroke:rgba(169,173,245,.16);stroke-width:1}
+.globo .eixo{stroke:rgba(169,173,245,.08)}
+/* O globo passa da borda direita de propósito: corta no topo para não criar rolagem lateral */
+#inicio{overflow-x:clip}
+@supports not (overflow:clip){#inicio{overflow:hidden}}
+h1{font-size:clamp(40px,6vw,72px);line-height:.98;letter-spacing:-.035em}
+.stat{padding:22px 22px 20px}
+.stat b{font-size:48px;letter-spacing:-.03em}
+.stat.hot{border-color:rgba(169,173,245,.42);background:linear-gradient(150deg,rgba(80,78,210,.22),rgba(255,255,255,.03) 70%)}
+.stat.hot b{background:linear-gradient(95deg,#c3c6ff,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card.vaga::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--hi),var(--accent-2));z-index:2}
+.card.vaga .flag{position:static;align-self:flex-start;order:-1}
+.card.vaga .kicker{padding-right:0}
+dl{display:block;padding:4px 14px}
+dl>div{display:grid;grid-template-columns:minmax(92px,auto) 1fr;gap:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+dl>div:last-child{border-bottom:0}
+.steps{position:relative}
+.steps li{position:relative;background:rgba(0,0,0,.22)}
+.callout{flex-wrap:wrap}
+.callout b{font-size:44px;letter-spacing:-.03em}
+.callout span{flex:1;min-width:220px}
+.meter{flex-basis:100%;display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:4px}
+.meter i{height:8px;border-radius:4px;background:rgba(255,255,255,.08)}
+.meter i:first-child{background:linear-gradient(90deg,var(--hi),var(--accent));transform-origin:left;transform:scaleX(0);transition:transform .7s var(--ease-out) .15s}
+.meter.vis i:first-child,.no-io .meter i:first-child{transform:scaleX(1)}
+.official strong{font-size:19px}
+.official strong span{transition:transform .2s var(--ease-out)}
+.official a:hover strong span{transform:translate(3px,-3px)}
+.toolbar{transition:background .25s,box-shadow .25s,border-color .25s,transform .25s var(--ease-out),opacity .2s}
+.toolbar.away,.toolbar.desce{transform:translateY(-100%);opacity:0;pointer-events:none}
+/* Celular: toques sem atraso nem flash, detalhes alinhados, botão longe da barra do sistema */
+button,a,.chip{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@supports (grid-template-columns:subgrid){dl{display:grid;grid-template-columns:max-content 1fr;column-gap:14px}dl>div{grid-column:1/-1;grid-template-columns:subgrid;gap:0 14px}}
+.totop{bottom:calc(18px + env(safe-area-inset-bottom));right:calc(18px + env(safe-area-inset-right))}
+@media (max-width:560px){
+  .top{margin-top:calc(10px + env(safe-area-inset-top))}
+  .steps{scroll-padding-left:18px}
+  .card .toggle{margin-left:auto}
+}
+@media (max-width:380px){
+  dl>div{display:block}dl dt{font-size:13px;margin-bottom:2px}
+  .stat span{font-size:11px}
+  .cta .btn{font-size:14px;padding:12px 8px}
+  h1{font-size:31px}
+}
+@media (min-width:861px){.steps::before{content:"";position:absolute;left:44px;right:44px;top:43px;height:1px;background:linear-gradient(90deg,var(--accent),rgba(169,173,245,.1));z-index:0}}
+@media (max-width:860px){.globo{width:420px;height:420px;right:-140px;top:62%}}
+@media (max-width:560px){
+  h1{font-size:36px}
+  .stat{padding:10px 6px}
+  .stat b{font-size:24px}
+  .globo{display:none}
+  .callout b{font-size:30px}
+  .card.vaga .flag{font-size:10.5px}
+}
+
+
 @media print{.rev{opacity:1!important;translate:none!important}.aurora,.toolbar,.totop{display:none}}
 @media (max-width:860px){
   .hero-body{grid-template-columns:1fr;gap:30px;padding-top:40px;padding-bottom:48px}
@@ -260,6 +321,27 @@ p,dd,.lead{text-wrap:pretty}
   html{scroll-padding-top:130px}
   .aurora i{filter:blur(80px);animation:none}
 }
+
+/* Celular: botões do topo iguais e números alinhados na mesma linha */
+@media (max-width:560px){
+  .cta{display:grid;grid-template-columns:1.18fr 1fr;gap:8px}
+  .cta .btn{display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance;min-height:52px;padding:0 10px;font-size:clamp(13px,3.7vw,15px);line-height:1.1;letter-spacing:-.005em}
+  .stats{align-items:stretch}
+  .stat{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px 4px 11px;min-height:0}
+  .stat b{font-size:26px;line-height:1;margin-bottom:6px}
+  .stat span{font-size:clamp(10.5px,2.9vw,12px);line-height:1.2;text-wrap:balance}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+}
+@media (max-width:340px){.cta{grid-template-columns:1fr}}
+
+/* Celular: "Detalhes" fica na mesma linha do status do cartão */
+@media (max-width:560px){
+  .card .row{flex-wrap:nowrap}
+  .card .row .status{min-width:0;flex:0 1 auto;align-self:center}
+  .card .row{margin-top:-6px;margin-bottom:-10px}
+  .card .toggle{flex:none;padding-right:0}
+}
+@media (max-width:430px){.card .toggle small{display:none}}
 </style>
 </head>
 <body>
@@ -275,6 +357,7 @@ p,dd,.lead{text-wrap:pretty}
     </nav>
   </header></div>
   <div class="wrap hero-body">
+    <svg class="globo" viewBox="0 0 560 560" aria-hidden="true"><circle cx="280" cy="280" r="268"/><ellipse cx="280" cy="280" rx="170" ry="268"/><ellipse cx="280" cy="280" rx="70" ry="268"/><path d="M12 280h536M40 160h480M40 400h480"/><circle class="eixo" cx="280" cy="280" r="214"/></svg>
     <div>
       <span class="eyebrow glass">Centro Acadêmico de Economia · UFC</span>
       <h1>Extensão para quem estuda <span>Economia na UFC</span></h1>
@@ -331,7 +414,7 @@ p,dd,.lead{text-wrap:pretty}
         <li><strong>Acompanhe os editais</strong><p>A FEAAC e a Pró-Reitoria de Extensão (PREX) divulgam os editais de bolsas e de seleção de Agentes UFC. Os links de cada edital estão nos cartões acima.</p></li>
         <li><strong>Inscreva-se e confirme</strong><p>Leia vagas, carga horária mensal e requisitos no próprio edital. Para projetos sem edital, procure a coordenação pelo Instagram ou pela FEAAC.</p></li>
       </ol>
-      <div class="callout"><b>10%</b><span>da carga horária do curso precisa ser cumprida em extensão. Comece cedo para não acumular no fim da graduação.</span></div>
+      <div class="callout"><b>10%</b><span>da carga horária do curso precisa ser cumprida em extensão. Comece cedo para não acumular no fim da graduação.</span><div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     </div></div>
   </section>
 
@@ -509,7 +592,7 @@ function card(p,i){
   if(p.desc) body.appendChild(el('p',null,p.desc));
   if(p.info.length){
     const dl=el('dl');
-    p.info.forEach(([a,b])=>{dl.appendChild(el('dt',null,a)); dl.appendChild(el('dd',null,b));});
+    p.info.forEach(([a,b])=>{const r=el('div'); r.appendChild(el('dt',null,a)); r.appendChild(el('dd',null,b)); dl.appendChild(r);});
     body.appendChild(dl);
   }
   if(!p.desc && !p.info.length && !p.links.length){
@@ -531,7 +614,7 @@ function card(p,i){
     const extra=[p.links.length?p.links.length+(p.links.length>1?' links':' link'):'',p.info.length?'vagas e infos':'',(!p.links.length&&!p.info.length&&!p.desc)?'como encontrar':''].filter(Boolean).join(' · ');
     t.innerHTML='<span>Detalhes</span>'+(extra?'<small>'+extra+'</small>':'')+'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
     t.onclick=()=>{const o=c.classList.toggle('open'); t.setAttribute('aria-expanded',String(o));};
-    if(vaga){c.classList.add('open'); t.setAttribute('aria-expanded','true');}
+    if(vaga && !matchMedia('(max-width:560px)').matches){c.classList.add('open'); t.setAttribute('aria-expanded','true');}
     row.appendChild(t);
     c.appendChild(body);
   }
@@ -596,7 +679,14 @@ function render(){
 }
 
 chips.forEach(b=>{b.querySelector('i').textContent=conta(b.dataset.f); b.addEventListener('click',()=>setFiltro(b.dataset.f));});
-['vaga','eco','ativo','todos'].forEach(f=>document.getElementById('s-'+f).textContent=conta(f));
+/* Números do topo contam de 0 até o total, uma vez, ao abrir a página */
+['vaga','eco','ativo','todos'].forEach((f,k)=>{
+  const b=document.getElementById('s-'+f), alvo=conta(f);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.textContent=alvo; return;}
+  const ini=performance.now()+120+k*80, dur=900;
+  const passo=t=>{const x=Math.min(Math.max((t-ini)/dur,0),1); b.textContent=Math.round(alvo*(1-Math.pow(1-x,3))); if(x<1) requestAnimationFrame(passo);};
+  b.textContent='0'; requestAnimationFrame(passo);
+});
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{
   setFiltro(b.dataset.go);
   if(b.tagName==='BUTTON') document.getElementById('projetos').scrollIntoView();
@@ -628,12 +718,21 @@ document.addEventListener('pointerout',e=>{
 
 /* Barra fixa ganha vidro ao grudar no topo; botão de voltar ao topo */
 const bar=document.getElementById('toolbar'), toTop=document.getElementById('totop');
-const onScroll=()=>{bar.classList.toggle('stuck',bar.getBoundingClientRect().top<=0); toTop.classList.toggle('show',scrollY>700);};
+const secP=document.getElementById('projetos');
+/* No celular a barra some ao rolar para baixo e volta ao rolar para cima, para sobrar tela para os cartões */
+const cel=matchMedia('(max-width:860px)'); let ultY=scrollY;
+const onScroll=()=>{const presa=bar.getBoundingClientRect().top<=0, foco=bar.contains(document.activeElement), dy=scrollY-ultY;
+  bar.classList.toggle('stuck',presa);
+  if(Math.abs(dy)>6){ bar.classList.toggle('desce',cel.matches && presa && dy>0 && scrollY>600 && !foco); ultY=scrollY; }
+  bar.classList.toggle('away',secP.getBoundingClientRect().bottom<bar.offsetHeight+40 && !foco); toTop.classList.toggle('show',scrollY>700);};
 addEventListener('scroll',onScroll,{passive:true}); onScroll();
 toTop.addEventListener('click',()=>scrollTo({top:0}));
 
 
 document.querySelectorAll('.official a, .steps li').forEach(revela);
+const meter=document.querySelector('.meter');
+if(IOv){const IOm=new IntersectionObserver(es=>{if(es[0].isIntersecting){meter.classList.add('vis'); IOm.disconnect();}},{threshold:.6}); IOm.observe(meter);}
+else document.documentElement.classList.add('no-io');
 render();
 </script>
 </body>
